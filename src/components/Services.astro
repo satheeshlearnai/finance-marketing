@@ -82,7 +82,9 @@ const iconComponents = {
 
     <!-- Services Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {services.map((service, index) => (
+      {services.map((service, index) => {
+        const IconComponent = iconComponents[service.icon];
+        return (
         <article class="group relative bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-100 hover:shadow-xl hover:border-primary-200 transition-all duration-300 animate-fade-up" style={`animation-delay: ${index * 100}ms`}>
           {service.popular && (
             <div class="absolute -top-3 left-1/2 -translate-x-1/2">
@@ -92,7 +94,7 @@ const iconComponents = {
 
           <!-- Icon -->
           <div class="w-14 h-14 rounded-xl bg-primary-100 flex items-center justify-center text-primary-600 mb-5 group-hover:bg-primary-600 group-hover:text-white transition-colors duration-300">
-            {iconComponents[service.icon as keyof typeof iconComponents]()}
+            {IconComponent && IconComponent()}
           </div>
 
           <!-- Content -->
@@ -117,7 +119,8 @@ const iconComponents = {
             {service.cta}
           </a>
         </article>
-      ))}
+        )
+      })}
     </div>
 
     <!-- CTA Banner -->
