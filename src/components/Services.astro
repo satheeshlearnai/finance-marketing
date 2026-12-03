@@ -3,8 +3,8 @@ const services = [
   {
     icon: 'tax',
     title: 'ITR Filing',
-    description: 'Accurate income tax return filing for salaried, freelancers, and businesses. Old & new regime comparison included.',
-    features: ['Form 16 & 26AS reconciliation', 'Capital gains computation', 'Refund tracking', 'Notice handling'],
+    description: 'Accurate income tax return filing for salaried, freelancers, and businesses. Old &amp; new regime comparison included.',
+    features: ['Form 16 &amp; 26AS reconciliation', 'Capital gains computation', 'Refund tracking', 'Notice handling'],
     cta: 'File ITR Now',
     popular: true,
   },
@@ -31,46 +31,32 @@ const services = [
   },
   {
     icon: 'notice',
-    title: 'Notice & Scrutiny',
+    title: 'Notice &amp; Scrutiny',
     description: 'Expert representation for income tax notices, scrutiny assessments, and appellate proceedings.',
     features: ['Section 143(1)/(2) replies', 'Scrutiny representation', 'Appeal filing (CIT-A)', 'Penalty proceedings'],
     cta: 'Get Help',
   },
   {
     icon: 'startup',
-    title: 'Startup & Business Tax',
+    title: 'Startup &amp; Business Tax',
     description: 'Tax advisory for startups: Section 80-IAC, ESOP taxation, Angel Tax, and compliance calendar.',
     features: ['80-IAC exemption', 'ESOP structuring', 'Transfer pricing', 'ROC compliance'],
     cta: 'Startup Advisory',
   },
 ];
 
----
-const iconComponents = {
-  tax: () => (
-    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-  ),
-  planning: () => (
-    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-  ),
-  gst: () => (
-    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-  ),
-  investment: () => (
-    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
-  ),
-  notice: () => (
-    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-  ),
-  startup: () => (
-    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
-  ),
+const icons = {
+  tax: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>`,
+  planning: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>`,
+  gst: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+  investment: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>`,
+  notice: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>`,
+  startup: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>`,
 };
 ---
 
 <section id="services" class="py-20 lg:py-32 bg-gray-50" aria-labelledby="services-heading">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Section Header -->
     <div class="text-center max-w-3xl mx-auto mb-16">
       <h2 id="services-heading" class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
         Services Tailored for You
@@ -80,28 +66,22 @@ const iconComponents = {
       </p>
     </div>
 
-    <!-- Services Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {services.map((service, index) => {
-        const IconComponent = iconComponents[service.icon];
+        const delay = index * 100;
         return (
-        <article class="group relative bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-100 hover:shadow-xl hover:border-primary-200 transition-all duration-300 animate-fade-up" style={`animation-delay: ${index * 100}ms`}>
+        <article class="group relative bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-100 hover:shadow-xl hover:border-primary-200 transition-all duration-300 animate-fade-up" style={`animation-delay: ${delay}ms`}>
           {service.popular && (
             <div class="absolute -top-3 left-1/2 -translate-x-1/2">
               <span class="bg-primary-600 text-white text-xs font-semibold px-3 py-1 rounded-full">Most Popular</span>
             </div>
           )}
 
-          <!-- Icon -->
-          <div class="w-14 h-14 rounded-xl bg-primary-100 flex items-center justify-center text-primary-600 mb-5 group-hover:bg-primary-600 group-hover:text-white transition-colors duration-300">
-            {IconComponent && IconComponent()}
-          </div>
+          <div class="w-14 h-14 rounded-xl bg-primary-100 flex items-center justify-center text-primary-600 mb-5 group-hover:bg-primary-600 group-hover:text-white transition-colors duration-300" set:html={icons[service.icon]} />
 
-          <!-- Content -->
           <h3 class="text-xl font-bold text-gray-900 mb-2">{service.title}</h3>
           <p class="text-gray-600 mb-5">{service.description}</p>
 
-          <!-- Features -->
           <ul class="space-y-2 mb-6" role="list">
             {service.features.map(feature => (
               <li class="flex items-start gap-2 text-sm text-gray-600">
@@ -111,7 +91,6 @@ const iconComponents = {
             ))}
           </ul>
 
-          <!-- CTA -->
           <a
             href="/contact"
             class="block w-full text-center bg-primary-600 hover:bg-primary-700 text-white py-3 px-4 rounded-lg font-semibold transition-colors duration-200"
@@ -123,7 +102,6 @@ const iconComponents = {
       })}
     </div>
 
-    <!-- CTA Banner -->
     <div class="mt-16 p-8 bg-gradient-to-r from-primary-600 to-primary-700 rounded-2xl text-center text-white">
       <h3 class="text-2xl sm:text-3xl font-bold mb-3">Not sure what you need?</h3>
       <p class="text-primary-100 mb-6 max-w-2xl mx-auto">Book a free 15-minute consultation. We'll assess your situation and recommend the right service.</p>

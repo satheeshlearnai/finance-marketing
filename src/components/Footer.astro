@@ -3,6 +3,7 @@ const currentYear = new Date().getFullYear();
 const whatsappNumber = '91XXXXXXXXXX';
 const email = 'you@yourdomain.in';
 const linkedinUrl = 'https://linkedin.com/in/yourprofile';
+const emailUrl = `mailto:${email}?subject=Tax Advisory Inquiry`;
 ---
 
 <footer class="bg-gray-900 text-gray-300" role="contentinfo">
@@ -97,9 +98,3 @@ const linkedinUrl = 'https://linkedin.com/in/yourprofile';
     </div>
   </div>
 </footer>
-
-<script>
-  // Set email URL dynamically
-  const emailUrl = `mailto:${email}?subject=Tax Advisory Inquiry`;
-  document.querySelectorAll('a[href="mailto:you@yourdomain.in"]').forEach(a => a.href = emailUrl);
-</script>
