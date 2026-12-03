@@ -1,0 +1,13 @@
+name = "finance-marketing"
+compatibility_date = "2024-12-01"
+pages_build_output_dir = "dist"
+
+[env.production]
+vars = { ENVIRONMENT = "production" }
+
+# Custom domain will be configured in Cloudflare Dashboard
+# After adding domain, update:
+# routes = [
+#   { pattern = "yourdomain.in/*", zone_name = "yourdomain.in" },
+#   { pattern = "www.yourdomain.in/*", zone_name = "yourdomain.in" },
+# ]

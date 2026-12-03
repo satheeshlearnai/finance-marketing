@@ -1,0 +1,207 @@
+---
+interface Props {
+  whatsappNumber?: string;
+  email?: string;
+  address?: string;
+}
+
+const {
+  whatsappNumber = '91XXXXXXXXXX',
+  email = 'you@yourdomain.in',
+  address = 'Your City, India',
+} = Astro.props;
+
+const whatsappUrl = `https://wa.me/${whatsappNumber}?text=Hi%2C%20I%20need%20help%20with%20tax%20planning%2Ffiling.`;
+const emailUrl = `mailto:${email}?subject=Tax Advisory Inquiry`;
+---
+
+<section id="contact" class="py-20 lg:py-32" aria-labelledby="contact-heading">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16">
+      <!-- Contact Info -->
+      <div class="animate-fade-up">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-sm font-medium mb-4">
+          <span>Get in Touch</span>
+        </div>
+        <h2 id="contact-heading" class="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+          Let\'s Simplify Your Taxes
+        </h2>
+        <p class="text-lg text-gray-600 mb-8">
+          Have questions? Need a quote? Want to book a consultation?
+          Reach out — I typically respond within a few hours.
+        </p>
+
+        <!-- Contact Methods -->
+        <div class="space-y-5 mb-10">
+          {[
+            {
+              icon: 'whatsapp',
+              label: 'WhatsApp (Fastest)',
+              value: '+91 XXXXX XXXXX',
+              href: whatsappUrl,
+              color: 'text-green-600',
+              bgColor: 'bg-green-50',
+              external: true,
+            },
+            {
+              icon: 'email',
+              label: 'Email',
+              value: email,
+              href: emailUrl,
+              color: 'text-primary-600',
+              bgColor: 'bg-primary-50',
+              external: false,
+            },
+            {
+              icon: 'location',
+              label: 'Location',
+              value: address,
+              href: '#',
+              color: 'text-gray-600',
+              bgColor: 'bg-gray-50',
+              external: false,
+            },
+          ].map((contact, i) => (
+            <a
+              key={contact.label}
+              href={contact.href}
+              target={contact.external ? '_blank' : '_self'}
+              rel={contact.external ? 'noopener noreferrer' : ''}
+              class="flex items-center gap-4 p-4 rounded-xl border border-gray-100 hover:border-primary-200 transition-all duration-200 animate-fade-up"
+              style={`animation-delay: ${200 + i * 100}ms`}
+            >
+              <div class={`w-12 h-12 rounded-lg flex items-center justify-center ${contact.bgColor} flex-shrink-0`}>
+                {contact.icon === 'whatsapp' && (
+                  <svg class="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.67-.297-.472-.422-.965-.52-1.317-.098-.351-.173-.693-.272-1.034-.098-.34-.318-.904-.47-.997-.149-.092-.423-.12-.669-.074l-.472.098c-.297.099-1.016.51-1.317.835-.3.3-.67.674-1.066.947-.397.272-.772.472-1.094.472-.322 0-.644-.124-.916-.372z"/></svg>
+                )}
+                {contact.icon === 'email' && (
+                  <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                )}
+                {contact.icon === 'location' && (
+                  <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                )}
+              </div>
+              <div>
+                <div class="text-sm font-medium text-gray-500">{contact.label}</div>
+                <div class="text-gray-900 font-medium">{contact.value}</div>
+              </div>
+            </a>
+          ))}
+        </div>
+
+        <!-- Quick CTA -->
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors"
+        >
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.67-.297-.472-.422-.965-.52-1.317-.098-.351-.173-.693-.272-1.034-.098-.34-.318-.904-.47-.997-.149-.092-.423-.12-.669-.074l-.472.098c-.297.099-1.016.51-1.317.835-.3.3-.67.674-1.066.947-.397.272-.772.472-1.094.472-.322 0-.644-.124-.916-.372z"/></svg>
+          Start WhatsApp Chat
+        </a>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="animate-fade-up" style="animation-delay: 200ms;">
+        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-100">
+          <h3 class="text-2xl font-bold text-gray-900 mb-6">Send a Message</h3>
+
+          <!-- Netlify Forms / Formspree compatible -->
+          <form
+            name="contact"
+            method="POST"
+            data-netlify="true"
+            class="space-y-5"
+            action="/success"
+          >
+            <input type="hidden" name="form-name" value="contact" />
+
+            <div>
+              <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Full Name *</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+                class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow"
+                placeholder="Your Name"
+              />
+            </div>
+
+            <div>
+              <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email *</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow"
+                placeholder="you@example.com"
+              />
+            </div>
+
+            <div>
+              <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Phone / WhatsApp</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow"
+                placeholder="+91 XXXXX XXXXX"
+              />
+            </div>
+
+            <div>
+              <label for="service" class="block text-sm font-medium text-gray-700 mb-1">Service Interested In</label>
+              <select
+                id="service"
+                name="service"
+                class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow bg-white"
+              >
+                <option value="">Select a service</option>
+                <option value="itr">ITR Filing</option>
+                <option value="planning">Tax Planning</option>
+                <option value="gst">GST Compliance</option>
+                <option value="investment">Investment Advisory</option>
+                <option value="notice">Notice & Scrutiny</option>
+                <option value="startup">Startup Tax</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Message *</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                required
+                class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow resize-none"
+                placeholder="Briefly describe your requirement..."
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full bg-primary-600 hover:bg-primary-700 text-white py-3 px-6 rounded-lg font-semibold transition-colors duration-200"
+            >
+              Send Message
+            </button>
+
+            <p class="text-xs text-gray-500 text-center">
+              By submitting, you agree to our <a href="/privacy" class="underline hover:text-primary-600">Privacy Policy</a>.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fade-up 0.6s ease-out forwards; opacity: 0; }
+  </style>
+</section>

@@ -1,0 +1,112 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  canonicalURL?: string;
+  noIndex?: boolean;
+}
+
+const {
+  title,
+  description = 'Expert ITR filing, tax planning, and investment advisory for salaried professionals and small businesses.',
+  ogImage = '/images/og-default.jpg',
+  canonicalURL,
+  noIndex = false,
+} = Astro.props;
+
+const canonical = canonicalURL || new URL(Astro.url.pathname, Astro.site).toString();
+const currentYear = new Date().getFullYear();
+const whatsappNumber = '91XXXXXXXXXX'; // Replace with your WhatsApp number
+const email = 'you@yourdomain.in'; // Replace with your email
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site).toString()} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(ogImage, Astro.site).toString()} />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'ProfessionalService',
+      name: 'Your Name, CA - Tax Advisory',
+      description: description,
+      url: Astro.site?.toString(),
+      telephone: `+${whatsappNumber}`,
+      email: email,
+      areaServed: 'IN',
+      priceRange: '₹₹',
+      sameAs: [
+        `https://wa.me/${whatsappNumber}`,
+        'https://linkedin.com/in/yourprofile',
+      ],
+    }, null, 2)} />
+
+    <!-- Tailwind via CDN - no build step needed -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: { 50: '#f0f9ff', 100: '#e0f2fe', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1', 900: '#0c4a6e' },
+              accent: { 50: '#fdf4ff', 100: '#fae8ff', 500: '#d946ef', 600: '#c026d3', 700: '#a21caf' },
+            },
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  </head>
+  <body class="font-sans antialiased text-gray-900 bg-white">
+    <slot />
+
+    <!-- WhatsApp Float Button -->
+    <a
+      href={`https://wa.me/${whatsappNumber}?text=Hi%2C%20I%20need%20help%20with%20tax%20planning%2Ffiling.`}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg transition-all duration-300 hover:scale-105 animate-bounce-subtle"
+      aria-label="Chat on WhatsApp"
+    >
+      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.67-.297-.472-.422-.965-.52-1.317-.098-.351-.173-.693-.272-1.034-.098-.34-.318-.904-.47-.997-.149-.092-.423-.12-.669-.074l-.472.098c-.297.099-1.016.51-1.317.835-.3.3-.67.674-1.066.947-.397.272-.772.472-1.094.472-.322 0-.644-.124-.916-.372z"/></svg>
+    </a>
+
+    <style>
+      @keyframes bounce-subtle {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-4px); }
+      }
+      .animate-bounce-subtle { animation: bounce-subtle 2s infinite; }
+    </style>
+  </body>
+</html>

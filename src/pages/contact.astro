@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Contact from '../components/Contact.astro';
+---
+
+<Layout title="Contact | TaxAdvisor" description="Get in touch for tax filing, planning, GST compliance, investment advisory, or any tax-related queries.">
+  <Header ctaText="Start WhatsApp Chat" ctaHref="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%20need%20help%20with%20tax%20planning%2Ffiling." />
+  <main class="pt-16">
+    <section class="py-16 lg:py-24 bg-gradient-to-b from-primary-50 to-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">Get in Touch</h1>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">Have questions? Need a quote? Want to book a consultation? I typically respond within a few hours.</p>
+      </div>
+    </section>
+    <Contact
+      whatsappNumber="91XXXXXXXXXX"
+      email="you@yourdomain.in"
+      address="Your City, India"
+    />
+  </main>
+  <Footer />
+</Layout>

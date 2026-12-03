@@ -1,0 +1,110 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map(post => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { title, description, publishDate, updatedDate, tags, author, featured } = post.data;
+const formattedDate = publishDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+const formattedUpdatedDate = updatedDate?.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+const canonicalURL = new URL(`/blog/${post.slash}`, Astro.site).toString();
+const ogImage = '/images/og-blog.jpg';
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogImage={ogImage}
+  canonicalURL={canonicalURL}
+>
+  <Header />
+  <main class="py-16 lg:py-24">
+    <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <header class="mb-10">
+        <div class="flex flex-wrap items-center gap-2 text-sm text-gray-500 mb-4">
+          <time dateTime={publishDate.toISOString()}>{formattedDate}</time>
+          {updatedDate && (
+            <>
+              <span class="text-gray-300">•</span>
+              <time dateTime={updatedDate.toISOString()}>Updated: {formattedUpdatedDate}</time>
+            </>
+          )}
+          {tags.length > 0 && (
+            <>
+              <span class="text-gray-300">•</span>
+              <div class="flex flex-wrap gap-1">
+                {tags.map(tag => (
+                  <span key={tag} class="px-2 py-0.5 text-xs bg-primary-100 text-primary-700 rounded">#{tag}</span>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight mb-4">{title}</h1>
+        <p class="text-xl text-gray-600">{description}</p>
+        <div class="flex items-center gap-3 mt-6 pt-4 border-t border-gray-100">
+          <div class="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center text-primary-600">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"/></svg>
+          </div>
+          <div>
+            <p class="font-medium text-gray-900">{author}</p>
+            <p class="text-xs text-gray-500">Chartered Accountant</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Featured Badge -->
+      {featured && (
+        <div class="mb-8 p-4 bg-primary-50 border border-primary-200 rounded-xl">
+          <div class="flex items-center gap-2 text-primary-800">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+            <strong>Featured Article</strong> — This article covers a high-impact topic for taxpayers.
+          </div>
+        </div>
+      )}
+
+      <!-- Content -->
+      <div class="prose prose-lg prose-gray max-w-none">
+        <slot />
+      </div>
+
+      <!-- Tags -->
+      {tags.length > 0 && (
+        <footer class="mt-12 pt-8 border-t border-gray-100">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-sm text-gray-500">Tags:</span>
+            {tags.map(tag => (
+              <a key={tag} href={`/blog?tag=${tag}`} class="px-3 py-1 text-sm bg-primary-100 text-primary-700 rounded-full hover:bg-primary-200 transition-colors">#{tag}</a>
+            ))}
+          </div>
+        </footer>
+      )}
+
+      <!-- CTA -->
+      <div class="mt-12 p-8 bg-gradient-to-r from-primary-600 to-primary-700 rounded-2xl text-center text-white">
+        <h3 class="text-2xl font-bold mb-3">Need Personalized Advice?</h3>
+        <p class="text-primary-100 mb-6 max-w-xl mx-auto">Every financial situation is unique. Book a consultation for advice tailored to your specific circumstances.</p>
+        <a href="/contact" class="inline-block bg-white text-primary-700 hover:bg-primary-50 px-8 py-3 rounded-lg font-semibold transition-colors">
+          Book Consultation
+        </a>
+      </div>
+
+      <!-- Related Posts Placeholder -->
+      <section class="mt-16">
+        <h2 class="text-2xl font-bold text-gray-900 mb-6">Related Articles</h2>
+        <p class="text-gray-500 text-center py-8">More articles coming soon...</p>
+      </section>
+    </article>
+  </main>
+  <Footer />
+</Layout>

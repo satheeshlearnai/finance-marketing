@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
+---
+
+<Layout title="About | TaxAdvisor" description="Learn about my qualifications, experience, and approach to tax advisory and wealth management.">
+  <Header ctaText="Work With Me" ctaHref="/contact" />
+  <main class="pt-16">
+    <section class="py-16 lg:py-24 bg-gradient-to-b from-primary-50 to-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">About Me</h1>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">Chartered Accountant with 8+ years of experience helping individuals and businesses optimize taxes and build wealth.</p>
+      </div>
+    </section>
+    <About
+      name="Your Name, CA"
+      experience="8+ years"
+      credentials={[
+        'Chartered Accountant (ICAI)',
+        'Certified Financial Planner (FPSB)',
+        'B.Com (Hons), Delhi University',
+        'Certificate in International Taxation (ICAI)',
+      ]}
+      bio="I've helped 500+ clients across India optimize their taxes and build wealth through disciplined investing. My approach combines deep technical expertise with practical, jargon-free advice. Unlike large firms where you're passed between juniors, I personally handle every engagement. You get direct access to a qualified CA who understands both the letter of the law and the reality of your financial life."
+      image="/images/about-photo.jpg"
+    />
+    <Contact />
+  </main>
+  <Footer />
+</Layout>

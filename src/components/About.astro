@@ -1,0 +1,94 @@
+---
+interface Props {
+  name?: string;
+  experience?: string;
+  credentials?: string[];
+  bio?: string;
+  image?: string;
+}
+
+const {
+  name = 'Your Name, CA',
+  experience = '8+ years',
+  credentials = ['Chartered Accountant (ICAI)', 'Certified Financial Planner (FPSB)', 'B.Com (Hons), Delhi University'],
+  bio = 'I\'ve helped 500+ clients across India optimize their taxes and build wealth through disciplined investing. My approach combines deep technical expertise with practical, jargon-free advice.',
+  image = '/images/about-photo.jpg',
+} = Astro.props;
+---
+
+<section id="about" class="py-20 lg:py-32" aria-labelledby="about-heading">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <!-- Image -->
+      <div class="relative animate-fade-up">
+        <div class="aspect-[4/5] w-full max-w-md mx-auto lg:mx-0 rounded-2xl overflow-hidden bg-gray-100">
+          <img
+            src={image}
+            alt={`${name} - Chartered Accountant`}
+            class="w-full h-full object-cover"
+            loading="lazy"
+          />
+        </div>
+        <!-- Experience Badge -->
+        <div class="absolute -bottom-6 -left-6 bg-white rounded-xl p-5 shadow-lg border border-gray-100 animate-fade-up" style="animation-delay: 200ms;">
+          <div class="text-4xl font-bold text-primary-600">{experience}</div>
+          <div class="text-sm text-gray-500">Years Experience</div>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="animate-fade-up" style="animation-delay: 100ms;">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-sm font-medium mb-4">
+          <span>About Me</span>
+        </div>
+        <h2 id="about-heading" class="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+          Expert Guidance. <span class="text-primary-600">Personalized Service.</span>
+        </h2>
+        <div class="prose prose-gray max-w-none mb-8">
+          <p class="text-lg text-gray-600 mb-4">{bio}</p>
+          <p class="text-gray-600">
+            Unlike large firms where you\'re passed between juniors, I personally handle every engagement.
+            You get direct access to a qualified CA who understands both the letter of the law and the reality of your financial life.
+          </p>
+        </div>
+
+        <!-- Credentials -->
+        <div class="mb-8">
+          <h3 class="text-lg font-semibold text-gray-900 mb-4">Credentials & Memberships</h3>
+          <ul class="space-y-3" role="list">
+            {credentials.map((cred, i) => (
+              <li class="flex items-center gap-3 text-gray-600 animate-fade-up" style={`animation-delay: ${300 + i * 100}ms`}>
+                <div class="w-10 h-10 rounded-lg bg-primary-100 flex items-center justify-center text-primary-600 flex-shrink-0">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                </div>
+                {cred}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Values -->
+        <div class="grid grid-cols-3 gap-4">
+          {[
+            { icon: 'transparent', label: 'Transparent', desc: 'Fixed fees, no hidden charges' },
+            { icon: 'responsive', label: 'Responsive', desc: '24-hour guaranteed response' },
+            { icon: 'ethical', label: 'Ethical', desc: 'Compliant, conservative advice' },
+          ].map((value, i) => (
+            <div key={value.label} class="p-4 rounded-xl bg-gray-50 hover:bg-primary-50 transition-colors animate-fade-up" style={`animation-delay: ${600 + i * 100}ms`}>
+              <div class="text-lg font-semibold text-gray-900 mb-1">{value.label}</div>
+              <div class="text-sm text-gray-500">{value.desc}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fade-up 0.6s ease-out forwards; opacity: 0; }
+  </style>
+</section>
