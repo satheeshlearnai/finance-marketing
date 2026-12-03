@@ -1,5 +1,4 @@
 import { defineConfig } from 'astro/config';
-import { config } from 'dotenv';
 
 export default defineConfig({
   site: 'https://yourdomain.in',
