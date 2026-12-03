@@ -1,6 +1,6 @@
 # Finance Marketing Site
 
-Static marketing site for tax advisory side hustle — built with Astro, deployed on Cloudflare Pages.
+Static marketing site for tax advisory side hustle — built with Astro, deployed on Cloudflare Pages..
 
 ## Features
 
