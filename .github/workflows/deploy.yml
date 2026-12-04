@@ -35,7 +35,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          projectName: finance-marketing
+          projectName: finance-marketing-testlearn
           directory: dist
           branch: main
           wranglerVersion: '3'
@@ -46,7 +46,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          projectName: finance-marketing
+          projectName: finance-marketing-testlearn
           directory: dist
           branch: preview-${{ github.event.number }}
           wranglerVersion: '3'
